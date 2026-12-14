@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, Setting, Value } from 'obsidian';
+import { App, PluginSettingTab, Setting, SettingDefinitionItem } from 'obsidian';
 import ChangeloggerPlugin from './main';
 
 /** The settings this plugin saves. */
@@ -36,7 +36,7 @@ export class ChangeloggerSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
-	getSettingDefinitions() {
+	getSettingDefinitions(): SettingDefinitionItem<keyof ChangeloggerSettings>[] {
 		return [
 			{
 				name: 'Location',
