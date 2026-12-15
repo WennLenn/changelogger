@@ -16,7 +16,7 @@ export interface ChangeloggerSettings {
 
 /** The value of each setting until the user changes it. */
 export const DEFAULT_SETTINGS: ChangeloggerSettings = {
-	folderPath: '',
+	folderPath: "",
 	addTime: false,
 	linkFilesDefault: false,
 	addTag: false,
