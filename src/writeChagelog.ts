@@ -1,4 +1,4 @@
-import { App, TFile } from 'obsidian';
+import { App, TFile, TAbstractFile } from 'obsidian';
 import type { ChangeloggerSettings } from './settings';
 
 export class writeChangelogs {
@@ -11,11 +11,17 @@ export class writeChangelogs {
 
             // gets the filename for the changelog file and the path
             const fileName: string = new Date().toISOString().split("T")[0] + ".md";
-            const file = app.vault.getAbstractFileByPath(settings.folderPath + "/" + fileName);
+            let file : TAbstractFile | null;
+
+            if(settings.folderPath === "") { // runs when file is in root vault folder
+                file = app.vault.getAbstractFileByPath(fileName);
+            } else { // runs when file is in folder
+                file = app.vault.getAbstractFileByPath(settings.folderPath + "/" + fileName);
+            }
 
             //adds a tag
             if (file === null) {
-                this.createFile(fileName, app, settings, changelogComment)
+                await this.createFile(fileName, app, settings, changelogComment)
             } else if (file instanceof TFile) {
                 //creates new changelog entry
                 await app.vault.append(file, "\n- " + changelogComment)
